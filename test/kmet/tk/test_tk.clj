@@ -46,6 +46,14 @@
       (t/is (some #(re-find #"-command \{kmet::cb \d+\}" %) ss))
       (t/is (= 1 (count @(:commands rec))) "kmet::cb trampoline registered"))))
 
+(t/deftest foreign-widget-records-are-rejected
+  (with-fake [rec nil]
+    (let [w (dsl/->TkWidget ".foreign" :ttk/label (atom []) (atom {}) (atom {}))]
+      (t/is (thrown-with-msg? clojure.lang.ExceptionInfo
+                              #"does not accept foreign component records"
+                              (engine/compile-element tk/tk-backend [:ttk/frame {} w])))
+      (t/is (empty? (scripts rec)) "parent was not constructed before validation"))))
+
 (t/deftest bare-strings-become-labels
   (with-fake [rec nil]
     (let [{:keys [root]} (mounted [:ttk/frame {} "hi"])]

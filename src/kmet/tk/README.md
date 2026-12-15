@@ -75,10 +75,9 @@ from `kmet.hikap.core`.
 
 Backends whose widgets are live objects (Tk) render nothing: `:render*`
 return nil, and re-renders are driven by `kmet.hikap.component/register-frame-hook!`
-plus a pump on the UI thread. See `kmet.tk.core/run!`. Tk trees own their
-Tcl child widgets: a foreign `TkWidget` spliced under a DSL container is not
-guaranteed to survive container teardown (Tcl destroys descendants with the
-parent path), so keep Tk trees composed of DSL tags.
+plus a pump on the UI thread. See `kmet.tk.core/run!`. Tk trees own all their
+Tcl child widgets: foreign widget records are rejected at parse, so compose
+Tk trees from DSL tags.
 
 ## Running the Tk backend
 
