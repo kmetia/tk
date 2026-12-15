@@ -2,7 +2,7 @@
  ;; hikap is the hiccup engine; babashka.fs locates the Tcl/Tk libraries.
  :deps {babashka/fs {:mvn/version "0.5.34"}
         kmet/hikap {:git/url "https://github.com/kmetia/hikap.git"
-                    :git/sha "963e3994adc2066984865d256ae57d7e7828dc55"}}
+                    :git/sha "b06efc50b332f0f75a3aff5df5317a59a0f4e433"}}
  :aliases
  {:test {:extra-paths ["test"]
          :override-deps {kmet/hikap {:local/root "../hikap"}
