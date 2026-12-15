@@ -11,7 +11,10 @@ Package reference: [src/kmet/tk/README.md](src/kmet/tk/README.md).
     bb test
     jolt test
 
-The JVM suite uses `clojure -M:test`; the test alias adds the standalone FFI.
+The JVM test classpath is `clojure -M:test`; it opens a REPL, where you can
+require the test namespaces and run `clojure.test/run-tests`. There is no
+separate JVM test runner equivalent to the `bb`/`jolt` tasks.
+The test alias adds the standalone FFI.
 
 ## License
 
