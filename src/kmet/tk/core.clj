@@ -29,7 +29,7 @@
    The engine's :render-items/:render-all hooks exist for output-producing
    toolkits; Tk widgets are live the moment reconcile constructs them, so
    they return nil and kmet.tk.tcl drives re-renders with a pump armed
-   through kmet.hikap.component/set-frame-hook!."
+   through kmet.hikap.component/register-frame-hook!."
   (:require [clojure.string :as str]
             [kmet.tk.dsl :as dsl]
             [kmet.tk.options :as opt]
@@ -546,7 +546,7 @@
            :window-path path}]
     (swap! all-windows conj h)
     (reset! dirty true)
-    (component/set-frame-hook! request-render!)
+    (component/register-frame-hook! ::frame-hook request-render!)
     (pump)
     h))
 
@@ -592,7 +592,7 @@
        (doseq [h @all-windows]
          ((:pump h)))))
     (finally
-      (component/set-frame-hook! nil)
+      (component/unregister-frame-hook! ::frame-hook)
       (doseq [h @all-windows]
         (engine/dispose-component (:root h)))
       (doseq [p (distinct (map :window-path @all-windows))]
